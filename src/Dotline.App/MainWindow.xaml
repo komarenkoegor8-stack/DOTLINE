@@ -1,0 +1,388 @@
+<Window x:Class="Dotline.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Dotline.App.Controls"
+        Title="DOTLINE — LIVE SYSTEM TELEMETRY"
+        Icon="/Assets/dotline.ico"
+        Width="1440" Height="920" MinWidth="1080" MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Brush.Background}"
+        Foreground="{DynamicResource Brush.TextPrimary}"
+        FontFamily="Segoe UI" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Fixed utility rail -->
+        <Border Grid.Column="0" Background="#0D0D0D" BorderBrush="{DynamicResource Brush.BorderSoft}" BorderThickness="0,0,1,0">
+            <Grid Margin="20,22,18,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="1" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Grid Width="23" Height="23" VerticalAlignment="Top" Margin="1,2,0,0">
+                        <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <Ellipse Grid.Row="0" Grid.Column="0" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="0" Grid.Column="1" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="0" Grid.Column="2" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="1" Grid.Column="0" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="1" Grid.Column="2" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="2" Grid.Column="0" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="2" Grid.Column="1" Fill="{DynamicResource Brush.White}" />
+                        <Ellipse Grid.Row="2" Grid.Column="2" Fill="{DynamicResource Brush.White}" />
+                    </Grid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="DOTLINE" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="SYSTEM MONITOR / 01" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+                <Border Grid.Row="1" Background="{DynamicResource Brush.BorderSoft}" />
+                <Grid Grid.Row="2" Margin="0,27,0,13">
+                    <TextBlock Text="WORKSPACE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                    <TextBlock Text="01 — 06" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" HorizontalAlignment="Right" />
+                </Grid>
+                <ItemsControl Grid.Row="3" ItemsSource="{Binding NavigationItems}" VerticalAlignment="Top">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource Button.Navigation}"
+                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}" ToolTip="{Binding Description}" Margin="0,2,0,2" Height="44">
+                                <Border x:Name="NavSurface" Background="Transparent" Padding="10,0,9,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2" /><ColumnDefinition Width="31" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border x:Name="SelectedMark" Width="2" Background="{DynamicResource Brush.White}" Opacity="0" />
+                                        <TextBlock x:Name="NavNumber" Grid.Column="1" Text="{Binding Number}"
+                                                   Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}"
+                                                   VerticalAlignment="Center" Margin="8,0,0,0" />
+                                        <TextBlock x:Name="NavLabel" Grid.Column="2" Text="{Binding Label}"
+                                                   FontSize="13" Foreground="{DynamicResource Brush.TextSecondary}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </Button>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="NavSurface" Property="Background" Value="#191919" />
+                                    <Setter TargetName="SelectedMark" Property="Opacity" Value="1" />
+                                    <Setter TargetName="NavNumber" Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+                                    <Setter TargetName="NavLabel" Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Grid.Row="4">
+                    <Border Height="1" Background="{DynamicResource Brush.BorderSoft}" Margin="0,0,0,17" />
+                    <Grid Margin="0,0,0,9">
+                        <TextBlock Text="DATA SOURCE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                        <TextBlock Text="LIVE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}" HorizontalAlignment="Right" />
+                    </Grid>
+                    <Border Background="#141414" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="10,10,9,11">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse Width="5" Height="5" Fill="{DynamicResource Brush.White}" Margin="0,0,8,0" />
+                                <TextBlock Text="{Binding MonitoringStatus}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}" />
+                            </StackPanel>
+                            <TextBlock Text="Unavailable sensors show a dash" Style="{StaticResource Text.Body}" FontSize="11" TextWrapping="Wrap" Margin="13,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Grid Margin="0,15,0,0">
+                        <TextBlock Text="DOTLINE / RELEASE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                        <TextBlock Text="1.0.0" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" HorizontalAlignment="Right" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="66" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Border BorderBrush="{DynamicResource Brush.BorderSoft}" BorderThickness="0,0,0,1">
+                <Grid Margin="30,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="DOTLINE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                        <TextBlock Text="  /  " Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                        <TextBlock Text="{Binding ActiveDescription}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="5" Height="5" Background="{DynamicResource Brush.White}" VerticalAlignment="Center" Margin="0,0,9,0" />
+                        <TextBlock Text="LIVE METRICS" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                        <Border Width="1" Height="17" Background="{DynamicResource Brush.Border}" Margin="15,0" />
+                        <TextBlock Text="POLL / 1S" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ScrollViewer x:Name="DashboardScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                <Grid Margin="30,25,30,26">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Background="#141414" BorderBrush="{DynamicResource Brush.BorderSoft}" BorderThickness="1" Padding="13,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBlock Text="LIVE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding StatusNotice}" Style="{StaticResource Text.Micro}"
+                                       Foreground="{DynamicResource Brush.TextSecondary}" VerticalAlignment="Center" Margin="13,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding MonitoringStatus}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                        </Grid>
+                    </Border>
+                    <Grid Grid.Row="1" Margin="0,25,0,20">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ActiveHeading}" FontSize="30" FontWeight="Light" />
+                            <TextBlock Text="Current hardware telemetry, arranged with precision." Style="{StaticResource Text.Body}" Margin="1,5,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource Button.Utility}" VerticalAlignment="Center" Margin="0,0,8,0" Click="WidgetButtonOnClick">
+                            <TextBlock Text="WIDGET" />
+                        </Button>
+                        <Button Style="{StaticResource Button.Utility}" VerticalAlignment="Center" Margin="0,0,8,0" Click="SettingsButtonOnClick">
+                            <TextBlock Text="SETTINGS" />
+                        </Button>
+                        <Button Style="{StaticResource Button.Utility}" VerticalAlignment="Center"
+                                Command="{Binding NavigateCommand}" CommandParameter="{Binding NavigationItems[0]}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↶" FontSize="15" Margin="0,-2,7,0" /><TextBlock Text="OVERVIEW" />
+                            </StackPanel>
+                        </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,14" Visibility="{Binding ShowPrimaryGrid, Converter={StaticResource BooleanVisibility}}">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="1*" /></Grid.ColumnDefinitions>
+                        <controls:MetricCard x:Name="CpuCard" Grid.Column="{Binding CpuCardColumn}" Grid.ColumnSpan="{Binding PrimaryCardColumnSpan}" Index="01" Title="PROCESSOR" Meta="CPU / LIVE" Visibility="{Binding ShowCpuCard, Converter={StaticResource BooleanVisibility}}">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="TOTAL UTILIZATION" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        <StackPanel Orientation="Horizontal" Margin="-2,0,0,-2">
+                                            <TextBlock Text="{Binding Snapshot.Cpu.Utilization.DisplayValue}" ToolTip="{Binding Snapshot.Cpu.Utilization.Tooltip}" FontSize="58" FontWeight="Light" />
+                                            <TextBlock Text="%" FontSize="18" FontWeight="Light" Foreground="{DynamicResource Brush.TextSecondary}" VerticalAlignment="Bottom" Margin="8,0,0,10" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Snapshot.Cpu.Name.DisplayValue}" ToolTip="{Binding Snapshot.Cpu.Name.Tooltip}" Style="{StaticResource Text.Body}" FontSize="11" Margin="1,0,0,0" />
+                                    </StackPanel>
+                                    <Grid Grid.Column="1" Margin="14,0,0,0" Width="166">
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding Snapshot.Cpu.CoreCount.DisplayValue}" ToolTip="{Binding Snapshot.Cpu.CoreCount.Tooltip}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            <TextBlock Text=" CORES" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                            <TextBlock Text="  /  " Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                                            <TextBlock Text="{Binding Snapshot.Cpu.ThreadCount.DisplayValue}" ToolTip="{Binding Snapshot.Cpu.ThreadCount.Tooltip}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            <TextBlock Text=" THR" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Row="1" Text="PER CORE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" HorizontalAlignment="Right" Margin="0,8,0,6" />
+                                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="60">
+                                            <ItemsControl ItemsSource="{Binding Snapshot.Cpu.PerCoreUtilization}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal" Width="80" Margin="0,2,2,2" ToolTip="{Binding Utilization.Tooltip}">
+                                                            <TextBlock Text="{Binding Name}" FontFamily="Consolas" FontSize="8" Foreground="{DynamicResource Brush.TextMuted}" Width="42" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                            <ProgressBar Style="{StaticResource Progress.Preview}" Width="32" Height="3" Minimum="0" Maximum="100" Value="{Binding Utilization.NumericValue, Mode=OneWay}"
+                                                                         Visibility="{Binding Utilization.IsAvailable, Converter={StaticResource MetricAvailableVisibility}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Grid>
+                                <Grid Grid.Row="1" Margin="0,4,0,4" ClipToBounds="True">
+                                    <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                                        <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource Brush.BorderSoft}" />
+                                        <Border Grid.Row="1" Height="1" VerticalAlignment="Center" Background="{DynamicResource Brush.BorderSoft}" />
+                                        <Border Grid.Row="2" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource Brush.BorderSoft}" />
+                                        <controls:Sparkline Values="{Binding CpuHistory}" />
+                                    </Grid>
+                                    <Grid Grid.Row="1" Margin="0,5,0,0">
+                                        <TextBlock Text="−5 MIN" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                                        <TextBlock Text="−2.5 MIN" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" HorizontalAlignment="Center" />
+                                        <TextBlock Text="NOW" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </Grid>
+                                <Grid Grid.Row="2" Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="TEMP" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        <TextBlock Text="{Binding CpuTemperature}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}" ToolTip="{Binding Snapshot.Cpu.Temperature.Tooltip}" Visibility="{Binding ShowTemperatures, Converter={StaticResource BooleanVisibility}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="CLOCK" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        <TextBlock Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}" ToolTip="{Binding Snapshot.Cpu.Clock.Tooltip}"><Run Text="  " /><Run Text="{Binding Snapshot.Cpu.Clock.DisplayValue, Mode=OneWay}" /><Run Text=" MHz" /></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <TextBlock Text="PWR" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.Cpu.Power.Tooltip}" />
+                                        <TextBlock Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextPrimary}"><Run Text="  " /><Run Text="{Binding Snapshot.Cpu.Power.DisplayValue, Mode=OneWay}" /><Run Text=" W" /></TextBlock>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </controls:MetricCard>
+
+                        <controls:MetricCard x:Name="GpuCard" Grid.Column="{Binding GpuCardColumn}" Grid.ColumnSpan="{Binding PrimaryCardColumnSpan}" Index="02" Title="GRAPHICS" Meta="GPU / SENSORS" Visibility="{Binding ShowGpuCard, Converter={StaticResource BooleanVisibility}}">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <TextBlock Text="{Binding Snapshot.Gpu.Name.DisplayValue}" ToolTip="{Binding Snapshot.Gpu.Name.Tooltip}" Style="{StaticResource Text.Body}" FontSize="11" />
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="-1,2,0,3">
+                                    <TextBlock Text="{Binding Snapshot.Gpu.Utilization.DisplayValue}" ToolTip="{Binding Snapshot.Gpu.Utilization.Tooltip}" FontSize="49" FontWeight="Light" />
+                                    <TextBlock Text="%" FontSize="16" FontWeight="Light" Foreground="{DynamicResource Brush.TextSecondary}" VerticalAlignment="Bottom" Margin="7,0,0,9" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                                    <controls:Sparkline Values="{Binding GpuHistory}" Height="42" Margin="0,0,0,9" ToolTip="{Binding Snapshot.Gpu.Utilization.Tooltip}" />
+                                    <ProgressBar Style="{StaticResource Progress.Preview}" Minimum="0" Maximum="100" Value="{Binding Snapshot.Gpu.Utilization.NumericValue, Mode=OneWay}"
+                                                 Visibility="{Binding Snapshot.Gpu.Utilization.IsAvailable, Converter={StaticResource MetricAvailableVisibility}}" />
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="TEMPERATURE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                            <TextBlock Text="{Binding GpuTemperature}" FontSize="16" Margin="0,6,0,0" ToolTip="{Binding Snapshot.Gpu.Temperature.Tooltip}" Visibility="{Binding ShowTemperatures, Converter={StaticResource BooleanVisibility}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                            <TextBlock Text="CORE CLOCK" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                            <TextBlock Margin="0,6,0,0" ToolTip="{Binding Snapshot.Gpu.Clock.Tooltip}"><Run Text="{Binding Snapshot.Gpu.Clock.DisplayValue, Mode=OneWay}" FontSize="16" /><Run Text=" MHz" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" /></TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                            <TextBlock Text="VRAM" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" HorizontalAlignment="Right" />
+                                            <TextBlock Margin="0,6,0,0" HorizontalAlignment="Right" ToolTip="{Binding Snapshot.Gpu.MemoryUsed.Tooltip}"><Run Text="{Binding Snapshot.Gpu.MemoryUsed.DisplayValue, Mode=OneWay}" FontSize="16" /><Run Text=" / " FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" /><Run Text="{Binding Snapshot.Gpu.MemoryCapacity.DisplayValue, Mode=OneWay}" FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" /><Run Text=" GB" FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" /></TextBlock>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                                <Grid Grid.Row="3" Margin="0,13,0,0">
+                                    <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource Brush.BorderSoft}" />
+                                    <TextBlock Text="GPU POWER" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" Margin="0,11,0,0" />
+                                    <TextBlock Margin="0,11,0,0" HorizontalAlignment="Right" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.Gpu.Power.Tooltip}"><Run Text="{Binding Snapshot.Gpu.Power.DisplayValue, Mode=OneWay}" /><Run Text=" W" /></TextBlock>
+                                </Grid>
+                            </Grid>
+                        </controls:MetricCard>
+                    </Grid>
+
+                    <Grid Grid.Row="3" Margin="0,0,0,14" Visibility="{Binding ShowSecondaryGrid, Converter={StaticResource BooleanVisibility}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" /><ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="1*" /><ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:MetricCard x:Name="MemoryCard" Grid.Column="{Binding MemoryCardColumn}" Grid.ColumnSpan="{Binding SecondaryCardColumnSpan}" Index="03" Title="MEMORY" Meta="RAM" Visibility="{Binding ShowMemoryCard, Converter={StaticResource BooleanVisibility}}">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Snapshot.Memory.Used.DisplayValue}" ToolTip="{Binding Snapshot.Memory.Used.Tooltip}" FontSize="34" FontWeight="Light" />
+                                    <TextBlock Text=" GB" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" Margin="5,0,0,4" VerticalAlignment="Bottom" />
+                                </StackPanel>
+                                <Grid Grid.Row="1" Margin="0,4,0,0">
+                                    <TextBlock Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Top"><Run Text="OF " /><Run Text="{Binding Snapshot.Memory.Total.DisplayValue, Mode=OneWay}" /><Run Text=" GB INSTALLED" /></TextBlock>
+                                    <TextBlock Text="{Binding Snapshot.Memory.Utilization.DisplayValue, StringFormat={}{0}%}" ToolTip="{Binding Snapshot.Memory.Utilization.Tooltip}" Style="{StaticResource Text.Label}" Foreground="{DynamicResource Brush.TextPrimary}" VerticalAlignment="Bottom" />
+                                </Grid>
+                                <ProgressBar Grid.Row="2" Style="{StaticResource Progress.Preview}" Minimum="0" Maximum="100" Value="{Binding Snapshot.Memory.Utilization.NumericValue, Mode=OneWay}" Visibility="{Binding Snapshot.Memory.Utilization.IsAvailable, Converter={StaticResource MetricAvailableVisibility}}" Margin="0,13,0,0" />
+                            </Grid>
+                        </controls:MetricCard>
+
+                        <controls:MetricCard x:Name="StorageCard" Grid.Column="{Binding StorageCardColumn}" Grid.ColumnSpan="{Binding SecondaryCardColumnSpan}" Index="04" Title="STORAGE" Meta="VOLUME" Visibility="{Binding ShowStorageCard, Converter={StaticResource BooleanVisibility}}">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Snapshot.Storage.Used.DisplayValue}" ToolTip="{Binding Snapshot.Storage.Used.Tooltip}" FontSize="34" FontWeight="Light" />
+                                    <TextBlock Text=" GB" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" Margin="5,0,0,4" VerticalAlignment="Bottom" />
+                                </StackPanel>
+                                <Grid Grid.Row="1" Margin="0,4,0,0">
+                                    <TextBlock Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Top"><Run Text="OF " /><Run Text="{Binding Snapshot.Storage.Capacity.DisplayValue, Mode=OneWay}" /><Run Text=" GB CAPACITY" /></TextBlock>
+                                    <Grid VerticalAlignment="Bottom">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="R  " Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                                            <TextBlock Text="{Binding Snapshot.Storage.ReadSpeed.DisplayValue}" ToolTip="{Binding Snapshot.Storage.ReadSpeed.Tooltip}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            <TextBlock Text=" MB/s" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Text="W  " Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                                            <TextBlock Text="{Binding Snapshot.Storage.WriteSpeed.DisplayValue}" ToolTip="{Binding Snapshot.Storage.WriteSpeed.Tooltip}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            <TextBlock Text=" MB/s" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                                <ProgressBar Grid.Row="2" Style="{StaticResource Progress.Preview}" Minimum="0" Maximum="100" Value="{Binding Snapshot.Storage.Activity.NumericValue, Mode=OneWay}" Visibility="{Binding Snapshot.Storage.Activity.IsAvailable, Converter={StaticResource MetricAvailableVisibility}}" Margin="0,13,0,0" />
+                            </Grid>
+                        </controls:MetricCard>
+
+                        <controls:MetricCard x:Name="NetworkCard" Grid.Column="{Binding NetworkCardColumn}" Grid.ColumnSpan="{Binding SecondaryCardColumnSpan}" Index="05" Title="NETWORK" Meta="TRAFFIC" Visibility="{Binding ShowNetworkCard, Converter={StaticResource BooleanVisibility}}">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="↓" FontFamily="Consolas" FontSize="18" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,12,2" />
+                                        <StackPanel>
+                                            <TextBlock Text="DOWNLOAD" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="{Binding Snapshot.Network.DownloadSpeed.DisplayValue}" ToolTip="{Binding Snapshot.Network.DownloadSpeed.Tooltip}" FontSize="22" FontWeight="Light" />
+                                                <TextBlock Text=" MB/s" FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Bottom" Margin="4,0,0,4" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <Border Grid.Row="1" Height="1" Background="{DynamicResource Brush.BorderSoft}" />
+                                <Grid Grid.Row="2">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="↑" FontFamily="Consolas" FontSize="18" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,12,2" />
+                                        <StackPanel>
+                                            <TextBlock Text="UPLOAD" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="{Binding Snapshot.Network.UploadSpeed.DisplayValue}" ToolTip="{Binding Snapshot.Network.UploadSpeed.Tooltip}" FontSize="22" FontWeight="Light" />
+                                                <TextBlock Text=" MB/s" FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Bottom" Margin="4,0,0,4" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </controls:MetricCard>
+                    </Grid>
+
+                    <Grid Grid.Row="4" Margin="0,4,0,0" Visibility="{Binding ShowOverviewFooter, Converter={StaticResource BooleanVisibility}}">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="WINDOWS" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                            <TextBlock Text="{Binding Snapshot.System.WindowsVersion.DisplayValue}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.System.WindowsVersion.Tooltip}" Margin="6,0,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="UPTIME" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                            <TextBlock Text="{Binding Snapshot.System.Uptime.DisplayWithUnit}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.System.Uptime.Tooltip}" Margin="6,0,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding ShowBattery, Converter={StaticResource BooleanVisibility}}">
+                            <TextBlock Text="BATTERY" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                            <TextBlock Text="{Binding Snapshot.Battery.Charge.DisplayWithUnit}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.Battery.Charge.Tooltip}" Margin="6,0,0,0" />
+                            <TextBlock Text="{Binding Snapshot.Battery.State.DisplayValue}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" ToolTip="{Binding Snapshot.Battery.State.Tooltip}" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="5" Margin="0,2,0,0" Visibility="{Binding IsOverviewSelected, Converter={StaticResource BooleanVisibility}}">
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="SOURCE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                            <TextBlock Text="  WINDOWS + HARDWARE API" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="SENSORS" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" />
+                            <TextBlock Text="  PER DEVICE" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextMuted}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="{Binding HistoryLabel}" Style="{StaticResource Text.Micro}" Foreground="{DynamicResource Brush.TextDim}" HorizontalAlignment="Right" />
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
