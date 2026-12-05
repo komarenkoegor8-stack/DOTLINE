@@ -2,6 +2,16 @@
 
 Monochrome Windows hardware monitoring with a live dashboard, compact desktop widget, and system tray integration.
 
+## Screenshots
+
+### Dashboard
+
+![DOTLINE dashboard (live readings hidden)](dashboard.jpg)
+
+### Settings
+
+![DOTLINE settings](settings.jpg)
+
 ## Download and install
 
 1. Open [Releases](https://github.com/komarenkoegor8-stack/DOTLINE/releases).
